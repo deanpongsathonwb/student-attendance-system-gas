@@ -1,0 +1,12 @@
+<script>
+  window.__GAS_SERVICES__ = {
+    getConstants: function () {
+      var el = document.getElementById('app-constants-json');
+      return el ? JSON.parse(el.textContent || '{}') : {};
+    },
+    getSeedData: function () {
+      var el = document.getElementById('app-seed-json');
+      return el ? JSON.parse(el.textContent || '{}') : {};
+    }
+  };
+</script>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "usr_teacher_01",
+    "username": "teacher01",
+    "password": "password123",
+    "fullName": "อาจารย์สมศรี ใจดี",
+    "role": "teacher",
+    "status": "active",
+    "classroomId": "cls_401",
+    "avatarKey": "teacher_01"
+  },
+  {
+    "id": "usr_student_01",
+    "username": "student01",
+    "password": "password123",
+    "fullName": "นายธนกฤต รักเรียน",
+    "role": "student",
+    "status": "active",
+    "classroomId": "cls_401",
+    "studentId": "std_01",
+    "avatarKey": "student_01"
+  },
+  {
+    "id": "usr_admin_01",
+    "username": "admin01",
+    "password": "password123",
+    "fullName": "นายวิชัย ระบบดี",
+    "role": "admin",
+    "status": "active",
+    "avatarKey": "admin_01"
+  }
+]

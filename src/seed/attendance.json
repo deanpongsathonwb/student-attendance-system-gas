@@ -1,0 +1,142 @@
+[
+  {
+    "id": "att_001",
+    "studentId": "std_01",
+    "classroomId": "cls_401",
+    "date": "2026-11-29",
+    "time": "07:45",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_002",
+    "studentId": "std_02",
+    "classroomId": "cls_401",
+    "date": "2026-11-29",
+    "time": "08:20",
+    "status": "late",
+    "note": "รถติดบริเวณแยกหน้าโรงเรียน",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_003",
+    "studentId": "std_03",
+    "classroomId": "cls_401",
+    "date": "2026-11-29",
+    "time": "08:00",
+    "status": "leave",
+    "note": "ลาป่วยมีไข้สูง",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_004",
+    "studentId": "std_04",
+    "classroomId": "cls_401",
+    "date": "2026-11-29",
+    "time": "07:50",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_005",
+    "studentId": "std_05",
+    "classroomId": "cls_401",
+    "date": "2026-11-29",
+    "time": "08:00",
+    "status": "absent",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_006",
+    "studentId": "std_06",
+    "classroomId": "cls_402",
+    "date": "2026-11-29",
+    "time": "07:48",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_007",
+    "studentId": "std_07",
+    "classroomId": "cls_402",
+    "date": "2026-11-29",
+    "time": "08:00",
+    "status": "leave",
+    "note": "เข้าร่วมแข่งขันทักษะวิชาการ",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_008",
+    "studentId": "std_08",
+    "classroomId": "cls_402",
+    "date": "2026-11-29",
+    "time": "07:55",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_009",
+    "studentId": "std_09",
+    "classroomId": "cls_501",
+    "date": "2026-11-29",
+    "time": "07:40",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_010",
+    "studentId": "std_10",
+    "classroomId": "cls_501",
+    "date": "2026-11-29",
+    "time": "07:52",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_011",
+    "studentId": "std_01",
+    "classroomId": "cls_401",
+    "date": "2026-11-28",
+    "time": "08:00",
+    "status": "leave",
+    "note": "พบแพทย์ตามนัด",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_012",
+    "studentId": "std_01",
+    "classroomId": "cls_401",
+    "date": "2026-11-27",
+    "time": "08:18",
+    "status": "late",
+    "note": "ฝนตกหนัก",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_013",
+    "studentId": "std_01",
+    "classroomId": "cls_401",
+    "date": "2026-11-26",
+    "time": "07:42",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  },
+  {
+    "id": "att_014",
+    "studentId": "std_01",
+    "classroomId": "cls_401",
+    "date": "2026-11-25",
+    "time": "07:50",
+    "status": "present",
+    "note": "",
+    "recordedBy": "usr_teacher_01"
+  }
+]

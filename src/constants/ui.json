@@ -1,0 +1,339 @@
+{
+  "system": {
+    "name": "ระบบเช็คชื่อนักเรียน",
+    "version": "1.0.0"
+  },
+  "common": {
+    "actions": {
+      "login": "เข้าสู่ระบบ",
+      "logout": "ออกจากระบบ",
+      "save": "บันทึก",
+      "cancel": "ยกเลิก",
+      "confirm": "ยืนยัน",
+      "close": "ปิด",
+      "edit": "แก้ไข",
+      "delete": "ลบ",
+      "add": "เพิ่ม",
+      "upload": "อัปโหลดหลักฐาน",
+      "preview": "ดูหลักฐาน",
+      "approve": "อนุมัติ",
+      "reject": "ไม่อนุมัติ",
+      "reset": "รีเซ็ต",
+      "search": "ค้นหา",
+      "filter": "กรองข้อมูล",
+      "download": "ดาวน์โหลด",
+      "markAllPresent": "เช็คมาเรียนทั้งหมด",
+      "submit": "ส่งข้อมูล",
+      "back": "ย้อนกลับ"
+    },
+    "units": {
+      "percent": "%",
+      "minutes": "นาที",
+      "megabytes": "MB",
+      "people": "คน",
+      "items": "รายการ",
+      "rooms": "ห้อง",
+      "days": "วัน",
+      "timeSuffix": "น."
+    },
+    "punctuation": {
+      "slash": "/",
+      "dash": "-",
+      "colon": ":",
+      "comma": ",",
+      "openParen": "(",
+      "closeParen": ")"
+    },
+    "states": {
+      "loading": "กำลังโหลดข้อมูล...",
+      "emptyTitle": "ไม่พบข้อมูล",
+      "emptyDescription": "ยังไม่มีรายการที่ตรงกับเงื่อนไขที่เลือก",
+      "errorTitle": "เกิดข้อผิดพลาด",
+      "errorDescription": "ไม่สามารถแสดงผลส่วนนี้ได้ กรุณาลองใหม่อีกครั้ง",
+      "retry": "ลองใหม่"
+    },
+    "loading": {
+      "syncing": "กำลังซิงก์ข้อมูลล่าสุด...",
+      "authenticating": "กำลังตรวจสอบสิทธิ์...",
+      "savingAttendance": "กำลังบันทึกการเช็คชื่อ...",
+      "saving": "กำลังบันทึก...",
+      "uploading": "กำลังอัปโหลดหลักฐาน...",
+      "processingReview": "กำลังบันทึกผลการพิจารณา...",
+      "updatingStatus": "กำลังอัปเดตสถานะ..."
+    },
+    "labels": {
+      "date": "วันที่",
+      "time": "เวลา",
+      "status": "สถานะ",
+      "note": "หมายเหตุ",
+      "classroom": "ห้องเรียน",
+      "academicYear": "ปีการศึกษา",
+      "semester": "ภาคเรียนที่",
+      "allClassrooms": "ทุกห้องเรียน",
+      "allStatuses": "ทุกสถานะ",
+      "searchPlaceholder": "ค้นหาชื่อหรือรหัส...",
+      "noNote": "-"
+    }
+  },
+  "roles": {
+    "teacher": "ครูผู้สอน",
+    "student": "นักเรียน",
+    "admin": "ผู้ดูแลระบบ"
+  },
+  "attendanceStatus": {
+    "present": "มาเรียน",
+    "late": "มาสาย",
+    "absent": "ขาดเรียน",
+    "leave": "ลา"
+  },
+  "evidenceStatus": {
+    "pending": "รอตรวจสอบ",
+    "approved": "อนุมัติแล้ว",
+    "rejected": "ไม่อนุมัติ"
+  },
+  "evidenceType": {
+    "medical": "ใบรับรองแพทย์",
+    "leaveLetter": "หนังสือขออนุญาตลา",
+    "activity": "หนังสือรับรองกิจกรรม",
+    "other": "หลักฐานอื่นๆ"
+  },
+  "userStatus": {
+    "active": "ใช้งานอยู่",
+    "suspended": "ระงับการใช้งาน"
+  },
+  "navigation": {
+    "teacher": {
+      "dashboard": "ภาพรวมการเข้าเรียน",
+      "checkIn": "บันทึกการเช็คชื่อ",
+      "evidences": "ตรวจสอบหลักฐานการลา",
+      "reports": "รายงานการเข้าเรียน"
+    },
+    "student": {
+      "overview": "สถิติการเข้าเรียนของฉัน",
+      "history": "ประวัติและส่งหลักฐาน",
+      "myEvidences": "สถานะหลักฐานที่ยื่น"
+    },
+    "admin": {
+      "users": "จัดการบัญชีผู้ใช้",
+      "roster": "จัดการห้องเรียนและนักเรียน",
+      "settings": "ตั้งค่าระบบ"
+    }
+  },
+  "auth": {
+    "loginTitle": "เข้าสู่ระบบ",
+    "setupTitle": "ตั้งค่าบัญชีผู้ดูแลหลักเริ่มต้น",
+    "setupSubtitle": "กรุณากำหนดชื่อผู้ใช้และรหัสผ่านสำหรับบัญชีหลักเพื่อเริ่มใช้งานระบบ",
+    "setupPasswordOnlyTitle": "ตั้งรหัสผ่านใหม่สำหรับบัญชีหลัก",
+    "setupPasswordOnlySubtitle": "กรุณากำหนดรหัสผ่านใหม่เพื่อเข้าใช้งานบัญชีหลัก",
+    "setupFullNameLabel": "ชื่อ-นามสกุล",
+    "setupFullNamePlaceholder": "ระบุชื่อ-นามสกุลผู้ดูแลหลัก",
+    "setupConfirmPasswordLabel": "ยืนยันรหัสผ่าน",
+    "setupConfirmPasswordPlaceholder": "ระบุรหัสผ่านอีกครั้ง",
+    "setupPasswordMismatch": "รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน",
+    "setupSubmitButton": "บันทึกและเริ่มใช้งานระบบ",
+    "setupSubmitting": "กำลังตั้งค่าบัญชีหลัก...",
+    "setupSuccess": "ตั้งค่าบัญชีหลักเรียบร้อยแล้ว",
+    "setupError": "ไม่สามารถตั้งค่าบัญชีหลักได้ กรุณาลองใหม่",
+    "usernameLabel": "ชื่อผู้ใช้",
+    "usernamePlaceholder": "ระบุชื่อผู้ใช้",
+    "passwordLabel": "รหัสผ่าน",
+    "passwordPlaceholder": "ระบุรหัสผ่าน",
+    "invalidCredentials": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+    "accountSuspended": "บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ",
+    "unauthorizedTitle": "ไม่มีสิทธิ์เข้าถึงหน้านี้",
+    "unauthorizedDescription": "บทบาทของคุณไม่ได้รับอนุญาตให้เข้าถึงส่วนงานนี้"
+  },
+  "teacher": {
+    "dashboard": {
+      "title": "ภาพรวมการเข้าเรียน",
+      "totalStudents": "นักเรียนทั้งหมด",
+      "presentToday": "มาเรียนวันนี้",
+      "lateToday": "มาสายวันนี้",
+      "absentOrLeaveToday": "ขาดเรียน / ลาวันนี้",
+      "pendingEvidences": "หลักฐานรอตรวจสอบ",
+      "classroomSummary": "สรุปการเข้าเรียนรายห้อง",
+      "recentEvidences": "หลักฐานที่ยื่นล่าสุด",
+      "attendanceRate": "อัตราการเข้าเรียน",
+      "goToEvidences": "ไปที่หน้าตรวจสอบหลักฐาน"
+    },
+    "checkIn": {
+      "title": "บันทึกการเช็คชื่อ",
+      "selectClassroom": "เลือกห้องเรียน",
+      "selectDate": "เลือกวันที่",
+      "studentCode": "รหัสนักเรียน",
+      "studentName": "ชื่อ-นามสกุล",
+      "checkInStatus": "สถานะการเข้าเรียน",
+      "evidenceColumn": "หลักฐานประกอบ",
+      "saveSuccess": "บันทึกข้อมูลการเช็คชื่อเรียบร้อยแล้ว",
+      "attachEvidence": "แนบหลักฐาน"
+    },
+    "evidences": {
+      "title": "ตรวจสอบหลักฐานการลา",
+      "filterStatus": "กรองตามสถานะ",
+      "student": "นักเรียน",
+      "targetDate": "วันที่อ้างอิง",
+      "type": "ประเภทหลักฐาน",
+      "reason": "เหตุผล / รายละเอียด",
+      "file": "ไฟล์หลักฐาน",
+      "submittedAt": "วันที่ยื่น",
+      "reviewerNote": "ความเห็นผู้ตรวจ",
+      "reviewerNotePlaceholder": "ระบุเหตุผลประกอบการพิจารณา (บังคับเมื่อไม่อนุมัติ)",
+      "approveSuccess": "อนุมัติหลักฐานเรียบร้อยแล้ว",
+      "rejectSuccess": "บันทึกผลการไม่อนุมัติเรียบร้อยแล้ว",
+      "rejectRequiresNote": "กรุณาระบุเหตุผลเมื่อไม่อนุมัติหลักฐาน",
+      "previewTitle": "รายละเอียดและไฟล์หลักฐาน",
+      "pdfPreviewLabel": "เอกสาร PDF",
+      "openInNewTab": "เปิดไฟล์ในแท็บใหม่"
+    },
+    "reports": {
+      "title": "รายงานการเข้าเรียน",
+      "summaryByStudent": "สรุปสถิติรายบุคคล",
+      "presentCount": "มาเรียน",
+      "lateCount": "มาสาย",
+      "absentCount": "ขาดเรียน",
+      "leaveCount": "ลา",
+      "attendancePercent": "ร้อยละการเข้าเรียน",
+      "totalRecordedDays": "วันเรียนที่บันทึก",
+      "startDate": "ตั้งแต่วันที่",
+      "endDate": "ถึงวันที่",
+      "exportExcel": "ส่งออก Excel (CSV)",
+      "syncReporting": "อัปเดตข้อมูลรายงาน",
+      "syncingReporting": "กำลังประมวลผลรายงาน...",
+      "syncSuccess": "อัปเดตฐานข้อมูลรายงานเรียบร้อยแล้ว",
+      "exportSuccess": "ส่งออกไฟล์รายงานเรียบร้อยแล้ว",
+      "evidenceAnalyticsTitle": "สถิติหลักฐานการลาตามห้องเรียน",
+      "pendingCount": "รอตรวจสอบ",
+      "approvedCount": "อนุมัติ",
+      "rejectedCount": "ไม่อนุมัติ",
+      "approvalRate": "อัตราอนุมัติ",
+      "overallAttendanceRate": "อัตราการเข้าเรียนรวม",
+      "totalEvidences": "หลักฐานทั้งหมด"
+    }
+  },
+  "student": {
+    "overview": {
+      "title": "สถิติการเข้าเรียนของฉัน",
+      "studentInfo": "ข้อมูลนักเรียน",
+      "studentCodeLabel": "รหัสประจำตัว",
+      "classroomLabel": "ห้องเรียน",
+      "advisorLabel": "ครูที่ปรึกษา",
+      "attendanceRate": "อัตราการเข้าเรียน",
+      "totalDays": "จำนวนวันที่บันทึก",
+      "presentDays": "มาเรียน",
+      "lateDays": "มาสาย",
+      "absentDays": "ขาดเรียน",
+      "leaveDays": "ลา",
+      "pendingEvidenceCount": "หลักฐานรอตรวจสอบ"
+    },
+    "history": {
+      "title": "ประวัติและส่งหลักฐาน",
+      "submitNewEvidence": "ยื่นหลักฐานใหม่",
+      "recordDate": "วันที่เช็คชื่อ",
+      "recordedTime": "เวลาที่บันทึก",
+      "statusLabel": "สถานะ",
+      "evidenceLabel": "หลักฐาน",
+      "submitted": "ยื่นหลักฐานแล้ว",
+      "notSubmitted": "ยังไม่มีหลักฐาน",
+      "uploadForDate": "ส่งหลักฐาน",
+      "uploadDisabled": "ระบบปิดรับการส่งหลักฐานย้อนหลัง"
+    },
+    "myEvidences": {
+      "title": "สถานะหลักฐานที่ยื่น",
+      "evidenceType": "ประเภทหลักฐาน",
+      "targetDate": "วันที่ขอลา / อ้างอิง",
+      "reason": "รายละเอียด",
+      "fileName": "ชื่อไฟล์",
+      "status": "ผลการตรวจสอบ",
+      "reviewerNote": "หมายเหตุจากครู",
+      "submittedAt": "ยื่นเมื่อ"
+    },
+    "uploadModal": {
+      "title": "อัปโหลดหลักฐานประกอบการเข้าเรียน",
+      "targetDateLabel": "วันที่อ้างอิง",
+      "evidenceTypeLabel": "ประเภทหลักฐาน",
+      "reasonLabel": "เหตุผล / คำอธิบาย",
+      "reasonPlaceholder": "ระบุสาเหตุการลา มาสาย หรือรายละเอียดประกอบ",
+      "notifyEmailLabel": "อีเมลสำหรับรับแจ้งเตือนผลการตรวจสอบ (ไม่บังคับ)",
+      "notifyEmailPlaceholder": "example@school.ac.th",
+      "fileLabel": "เลือกไฟล์หลักฐาน",
+      "fileDropHint": "คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่",
+      "allowedTypesPrefix": "รองรับไฟล์:",
+      "maxSizePrefix": "ขนาดไม่เกิน",
+      "selectedFile": "ไฟล์ที่เลือก:",
+      "uploadSuccess": "อัปโหลดหลักฐานเรียบร้อยแล้ว",
+      "fileTooLarge": "ขนาดไฟล์เกินขีดจำกัดที่ระบบกำหนด",
+      "invalidFileType": "ประเภทไฟล์ไม่ได้รับอนุญาต",
+      "fileReadError": "ไม่สามารถอ่านไฟล์ได้ กรุณาลองใหม่"
+    }
+  },
+  "admin": {
+    "users": {
+      "title": "จัดการบัญชีผู้ใช้",
+      "addUser": "เพิ่มบัญชีผู้ใช้",
+      "editUser": "แก้ไขบัญชีผู้ใช้",
+      "fullName": "ชื่อ-นามสกุล",
+      "email": "อีเมล",
+      "emailPlaceholder": "ระบุอีเมลสำหรับรับการแจ้งเตือน",
+      "username": "ชื่อผู้ใช้",
+      "password": "รหัสผ่าน",
+      "role": "บทบาท",
+      "classroom": "ห้องเรียนที่รับผิดชอบ / สังกัด",
+      "status": "สถานะบัญชี",
+      "actions": "จัดการ",
+      "saveSuccess": "บันทึกข้อมูลบัญชีผู้ใช้เรียบร้อยแล้ว",
+      "toggleSuccess": "เปลี่ยนสถานะบัญชีผู้ใช้เรียบร้อยแล้ว",
+      "suspend": "ระงับ",
+      "activate": "เปิดใช้งาน",
+      "duplicateUsername": "ชื่อผู้ใช้นี้มีอยู่ในระบบแล้ว"
+    },
+    "roster": {
+      "title": "จัดการห้องเรียนและนักเรียน",
+      "addClassroom": "เพิ่มห้องเรียน",
+      "addStudent": "เพิ่มนักเรียน",
+      "classroomName": "ชื่อห้องเรียน",
+      "gradeLevel": "ระดับชั้น",
+      "advisorName": "ครูที่ปรึกษา",
+      "studentCount": "จำนวนนักเรียน",
+      "studentCode": "รหัสนักเรียน",
+      "studentName": "ชื่อ-นามสกุลนักเรียน",
+      "classroomSaved": "เพิ่มห้องเรียนเรียบร้อยแล้ว",
+      "studentSaved": "บันทึกข้อมูลนักเรียนเรียบร้อยแล้ว",
+      "duplicateStudentCode": "รหัสนักเรียนนี้มีอยู่ในระบบแล้ว"
+    },
+    "settings": {
+      "title": "ตั้งค่าระบบ",
+      "organizationSection": "ข้อมูลหน่วยงานและปีการศึกษา",
+      "systemOwnerLabel": "หน่วยงานเจ้าของระบบ",
+      "schoolNameLabel": "ชื่อสถานศึกษา",
+      "academicYearLabel": "ปีการศึกษา",
+      "semesterLabel": "ภาคเรียน",
+      "attendanceSection": "เกณฑ์การเช็คชื่อ",
+      "normalCheckInTimeLabel": "เวลาเข้าเรียนปกติ",
+      "lateThresholdMinutesLabel": "เกณฑ์นับว่ามาสาย",
+      "evidenceSection": "การอัปโหลดหลักฐาน",
+      "maxEvidenceSizeMbLabel": "ขนาดไฟล์หลักฐานสูงสุด",
+      "allowedEvidenceTypesLabel": "ประเภทไฟล์หลักฐานที่อนุญาต",
+      "allowRetroactiveEvidenceLabel": "อนุญาตให้นักเรียนอัปโหลดหลักฐานย้อนหลัง",
+      "singleUserFullAccessLabel": "โหมดผู้ดูแลระบบแบบครบวงจร (Single-User / Full-Access)",
+      "singleUserFullAccessHint": "อนุญาตให้ผู้ดูแลระบบเข้าถึงและจัดการงานเช็คชื่อและตรวจหลักฐานทั้งหมดได้",
+      "resetSectionTitle": "รีเซ็ตการตั้งค่าบัญชีหลัก",
+      "resetButton": "รีเซ็ตบัญชีหลักเริ่มต้น",
+      "resetConfirmTitle": "ยืนยันการรีเซ็ตบัญชีหลัก",
+      "resetConfirmMessage": "การดำเนินการนี้จะล้างรหัสผ่านของบัญชีหลักและนำเข้าสู่หน้าตั้งค่าเริ่มต้นใหม่ โดยไม่ลบข้อมูลในฐานข้อมูล",
+      "resetting": "กำลังรีเซ็ตบัญชีหลัก...",
+      "resetSuccess": "รีเซ็ตบัญชีหลักเรียบร้อยแล้ว",
+      "enabled": "เปิดใช้งาน",
+      "disabled": "ปิดใช้งาน",
+      "saveSuccess": "บันทึกการตั้งค่าระบบเรียบร้อยแล้ว"
+    }
+  },
+  "validation": {
+    "required": "กรุณากรอกข้อมูลในช่องนี้",
+    "minLength": "ต้องมีความยาวอย่างน้อย {min} ตัวอักษร",
+    "positiveNumber": "กรุณาระบุตัวเลขที่มากกว่า 0",
+    "invalidTimeFormat": "รูปแบบเวลาไม่ถูกต้อง (เช่น 08:30)",
+    "invalidEmail": "รูปแบบอีเมลไม่ถูกต้อง",
+    "selectAtLeastOneFileType": "กรุณาเลือกประเภทไฟล์ที่อนุญาตอย่างน้อย 1 ประเภท",
+    "selectFile": "กรุณาเลือกไฟล์หลักฐาน"
+  }
+}

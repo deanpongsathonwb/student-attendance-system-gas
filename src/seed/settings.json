@@ -1,0 +1,12 @@
+{
+  "systemOwner": "ฝ่ายวิชาการ โรงเรียนสาธิตวิทยา",
+  "schoolName": "โรงเรียนสาธิตวิทยา",
+  "academicYear": "2569",
+  "semester": "2",
+  "normalCheckInTime": "08:00",
+  "lateThresholdMinutes": 15,
+  "maxEvidenceSizeMb": 5,
+  "allowedEvidenceTypes": ["image/jpeg", "image/png", "image/webp", "application/pdf"],
+  "allowRetroactiveEvidence": true,
+  "singleUserFullAccess": false
+}

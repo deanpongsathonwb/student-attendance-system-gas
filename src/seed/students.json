@@ -1,0 +1,72 @@
+[
+  {
+    "id": "std_01",
+    "studentCode": "660101",
+    "fullName": "นายธนกฤต รักเรียน",
+    "classroomId": "cls_401",
+    "avatarKey": "student_01"
+  },
+  {
+    "id": "std_02",
+    "studentCode": "660102",
+    "fullName": "นางสาวปิยะดา สุขสันต์",
+    "classroomId": "cls_401",
+    "avatarKey": "student_02"
+  },
+  {
+    "id": "std_03",
+    "studentCode": "660103",
+    "fullName": "นายกิตติพงศ์ พากเพียร",
+    "classroomId": "cls_401",
+    "avatarKey": "student_03"
+  },
+  {
+    "id": "std_04",
+    "studentCode": "660104",
+    "fullName": "นางสาวณัฐธิดา วงศ์คำ",
+    "classroomId": "cls_401",
+    "avatarKey": "student_01"
+  },
+  {
+    "id": "std_05",
+    "studentCode": "660105",
+    "fullName": "นายภูมิพัฒน์ เจริญสุข",
+    "classroomId": "cls_401",
+    "avatarKey": "student_02"
+  },
+  {
+    "id": "std_06",
+    "studentCode": "660201",
+    "fullName": "นางสาวกัญญาวีร์ ทองแท้",
+    "classroomId": "cls_402",
+    "avatarKey": "student_03"
+  },
+  {
+    "id": "std_07",
+    "studentCode": "660202",
+    "fullName": "นายวรเมธ ศรีวิไล",
+    "classroomId": "cls_402",
+    "avatarKey": "student_01"
+  },
+  {
+    "id": "std_08",
+    "studentCode": "660203",
+    "fullName": "นางสาวศิริพร ชัยชนะ",
+    "classroomId": "cls_402",
+    "avatarKey": "student_02"
+  },
+  {
+    "id": "std_09",
+    "studentCode": "650101",
+    "fullName": "นายอธิวัฒน์ บุญมี",
+    "classroomId": "cls_501",
+    "avatarKey": "student_03"
+  },
+  {
+    "id": "std_10",
+    "studentCode": "650102",
+    "fullName": "นางสาวพิมพ์ชนก แสงทอง",
+    "classroomId": "cls_501",
+    "avatarKey": "student_01"
+  }
+]
