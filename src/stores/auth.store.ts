@@ -31,6 +31,7 @@ interface AuthStoreState {
   primaryUsername: string;
   primaryFullName: string;
   resetContext: ResetPasswordContext;
+  initResetContextFromUrl: () => Promise<void>;
   clearResetContext: () => void;
   completeUserPasswordReset: (payload: {
     token: string;
@@ -48,29 +49,29 @@ interface AuthStoreState {
   getCurrentUser: () => UserRecord | null;
 }
 
-function readInjectedSetupStatus(): SetupStatus {
-  if (typeof document === 'undefined') {
-    return { needsAccountSetup: false };
-  }
+function readUrlResetToken(): string {
+  if (typeof window === 'undefined') return '';
   try {
-    const el = document.getElementById('app-setup-status');
-    if (!el || !el.textContent) return { needsAccountSetup: false };
-    return JSON.parse(el.textContent) as SetupStatus;
+    return new URLSearchParams(window.location.search).get('resetToken')?.trim() ?? '';
   } catch {
-    return { needsAccountSetup: false };
+    return '';
   }
 }
 
-function readInjectedResetContext(): ResetPasswordContext {
-  if (typeof document === 'undefined') {
-    return { hasToken: false, valid: false };
-  }
+function readInjectedSetupStatus(): SetupStatus {
+  return { needsAccountSetup: false };
+}
+
+function clearGasResetUrlParam(): void {
+  if (typeof window === 'undefined') return;
   try {
-    const el = document.getElementById('app-reset-context');
-    if (!el || !el.textContent) return { hasToken: false, valid: false };
-    return JSON.parse(el.textContent) as ResetPasswordContext;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('resetToken')) {
+      url.searchParams.delete('resetToken');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
   } catch {
-    return { hasToken: false, valid: false };
+    // ข้ามข้อผิดพลาดหากไม่สามารถอัปเดต URL ได้
   }
 }
 
@@ -107,45 +108,56 @@ function resolveActiveUser(userId: string | null): UserRecord | null {
   return users.find((u) => u.id === userId && u.status === 'active') ?? null;
 }
 
-function clearGasResetUrlParam(): void {
-  try {
-    window.google?.script?.history?.replace?.(null, {}, '');
-  } catch {
-    // ข้ามข้อผิดพลาดหากไม่ได้รันในบริบท GAS history
-  }
-}
-
 const initialSetupStatus = readInjectedSetupStatus();
-const rawResetContext = readInjectedResetContext();
+const urlResetToken = readUrlResetToken();
 const initialNeedsSetup = Boolean(initialSetupStatus.needsAccountSetup);
 const existingSession = initialNeedsSetup ? null : loadSession();
-const shouldForceResetPage =
-  !initialNeedsSetup &&
-  (rawResetContext.valid || (rawResetContext.hasToken && !existingSession));
-const initialResetContext: ResetPasswordContext = shouldForceResetPage
-  ? rawResetContext
-  : { hasToken: false, valid: false };
-if (initialNeedsSetup || rawResetContext.valid) {
+const initialResetContext: ResetPasswordContext = {
+  hasToken: false,
+  valid: false,
+};
+if (initialNeedsSetup) {
   clearSession();
 }
-if (!shouldForceResetPage && rawResetContext.hasToken && existingSession) {
-  clearGasResetUrlParam();
-}
-const initialSession =
-  initialNeedsSetup || shouldForceResetPage ? null : existingSession;
+const initialSession = initialNeedsSetup ? null : existingSession;
 
 export const useAuthStore = create<AuthStoreState>((set, get) => ({
   currentUserId: initialSession?.userId ?? null,
   sessionId: initialSession?.sessionId ?? null,
-  currentUser:
-    initialNeedsSetup || shouldForceResetPage
-      ? null
-      : resolveActiveUser(initialSession?.userId ?? null),
+  currentUser: initialNeedsSetup
+    ? null
+    : resolveActiveUser(initialSession?.userId ?? null),
   needsAccountSetup: initialNeedsSetup,
   passwordOnlyReset: Boolean(initialSetupStatus.passwordOnlyReset),
   primaryUsername: initialSetupStatus.primaryUsername ?? '',
   primaryFullName: initialSetupStatus.primaryFullName ?? '',
   resetContext: initialResetContext,
+
+  initResetContextFromUrl: async () => {
+    const token = urlResetToken || readUrlResetToken();
+    if (!token || !isGasEnvironment()) return;
+    try {
+      const ctx = await callGas<ResetPasswordContext>((r) =>
+        r.getResetPasswordContext(token)
+      );
+      if (!ctx) return;
+      if (ctx.valid) {
+        clearSession();
+        set({
+          resetContext: ctx,
+          currentUserId: null,
+          sessionId: null,
+          currentUser: null,
+        });
+      } else if (ctx.hasToken && !get().currentUserId) {
+        set({ resetContext: ctx });
+      } else {
+        clearGasResetUrlParam();
+      }
+    } catch {
+      // ข้ามข้อผิดพลาดชั่วคราวขณะตรวจสอบโทเคน
+    }
+  },
 
   clearResetContext: () => {
     clearGasResetUrlParam();

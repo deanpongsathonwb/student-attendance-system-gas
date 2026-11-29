@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from '@/constants';
 import type {
   AttendanceRecord,
   ClassroomRecord,
@@ -121,6 +122,8 @@ interface GoogleScriptRun {
   }) => void;
   validateUserSession: (sessionId: string) => void;
   invalidateUserSession: (sessionId: string) => void;
+  getSetupStatus: () => void;
+  getResetPasswordContext: (token: string) => void;
   requestPasswordReset: (payload: { identifier: string }) => void;
   approvePasswordResetRequest: (payload: {
     requestId: string;
@@ -155,16 +158,74 @@ declare global {
   }
 }
 
+const GAS_API_URL = (import.meta.env.VITE_GAS_API_URL ?? '').trim();
+
+function getStoredSessionId(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.AUTH);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as { sessionId?: string };
+    return parsed.sessionId ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export function isGasEnvironment(): boolean {
   return (
-    typeof window !== 'undefined' &&
-    Boolean(window.google?.script?.run)
+    Boolean(GAS_API_URL) ||
+    (typeof window !== 'undefined' && Boolean(window.google?.script?.run))
   );
 }
 
 export function callGas<T>(
   invoke: (runner: GoogleScriptRun) => void
 ): Promise<T> {
+  if (GAS_API_URL) {
+    return new Promise((resolve, reject) => {
+      let invoked = false;
+      const runnerProxy = new Proxy({} as GoogleScriptRun, {
+        get(_target, prop) {
+          if (typeof prop !== 'string') return undefined;
+          return (...args: unknown[]) => {
+            if (invoked) return;
+            invoked = true;
+            fetch(GAS_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              redirect: 'follow',
+              body: JSON.stringify({
+                action: prop,
+                args,
+                sessionId: getStoredSessionId(),
+              }),
+            })
+              .then(async (res) => {
+                if (!res.ok) {
+                  throw new Error(`HTTP_${res.status}`);
+                }
+                const json = (await res.json()) as {
+                  ok: boolean;
+                  data?: T;
+                  error?: string;
+                };
+                if (!json.ok) {
+                  throw new Error(json.error ?? 'GAS_API_ERROR');
+                }
+                resolve(json.data as T);
+              })
+              .catch((err) => reject(err));
+          };
+        },
+      });
+      invoke(runnerProxy);
+      if (!invoked) {
+        reject(new Error('NO_GAS_ACTION_INVOKED'));
+      }
+    });
+  }
+
   return new Promise((resolve, reject) => {
     const runner = window.google?.script?.run;
     if (!runner) {

@@ -105,16 +105,148 @@ function getSetupStatus_() {
   }
 }
 
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function doGet(e) {
-  var template = HtmlService.createTemplateFromFile('12_Index');
-  template.fontConfig = FONT_CONFIG;
-  template.setupStatus = getSetupStatus_();
-  var resetToken = (e && e.parameter && e.parameter.resetToken) ? String(e.parameter.resetToken).trim() : '';
-  template.resetContext = resetToken ? getResetPasswordContext_(resetToken) : { hasToken: false, valid: false };
-  return template
-    .evaluate()
-    .setTitle('ระบบเช็คชื่อนักเรียน')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return jsonResponse_({
+    ok: true,
+    service: 'student-attendance-api',
+    revision: getDataRevision_()
+  });
+}
+
+function getSetupStatus() {
+  return getSetupStatus_();
+}
+
+function getResetPasswordContext(token) {
+  return getResetPasswordContext_(token);
+}
+
+/**
+ * ตรวจสอบสิทธิ์ผู้ใช้งานจาก sessionId สำหรับคำสั่งที่ต้องเข้าสู่ระบบ
+ * @param {string} sessionId
+ * @param {boolean=} requireAdmin
+ * @return {{ ok: boolean, user?: Object, error?: string }}
+ */
+function authorizeApiSession_(sessionId, requireAdmin) {
+  var sess = validateUserSession(sessionId);
+  if (!sess || !sess.valid) {
+    return { ok: false, error: 'UNAUTHORIZED' };
+  }
+  var sysDb = getSystemDatabaseSafe_();
+  var users = readSheetObjects_(sysDb.getSheetByName('Users'));
+  var actor = null;
+  for (var i = 0; i < users.length; i++) {
+    if (String(users[i].id) === String(sess.userId) && String(users[i].status) === 'active') {
+      actor = users[i];
+      break;
+    }
+  }
+  if (!actor) {
+    return { ok: false, error: 'UNAUTHORIZED' };
+  }
+  if (requireAdmin) {
+    var isPrimary = actor.isPrimaryAccount === true || String(actor.isPrimaryAccount).toLowerCase() === 'true' || String(actor.id) === 'u-primary';
+    if (String(actor.roleKey) !== 'admin' && !isPrimary) {
+      return { ok: false, error: 'FORBIDDEN' };
+    }
+  }
+  return { ok: true, user: actor };
+}
+
+/**
+ * จุดรับคำสั่ง API แบบ JSON จาก GitHub Pages Front-end
+ * @param {GoogleAppsScript.Events.DoPost} e
+ */
+function doPost(e) {
+  try {
+    var raw = (e && e.postData && e.postData.contents) ? String(e.postData.contents) : '{}';
+    var body = JSON.parse(raw);
+    var action = String((body && body.action) || '').trim();
+    var args = (body && Array.isArray(body.args)) ? body.args : [];
+    var sessionId = String((body && body.sessionId) || '').trim();
+
+    if (!action) {
+      return jsonResponse_({ ok: false, error: 'MISSING_ACTION' });
+    }
+
+    // กลุ่มคำสั่งสาธารณะ (Public endpoints)
+    if (action === 'authenticateUser') {
+      return jsonResponse_({ ok: true, data: authenticateUser(args[0], args[1]) });
+    }
+    if (action === 'getSyncStatus') {
+      return jsonResponse_({ ok: true, data: getSyncStatus() });
+    }
+    if (action === 'getSetupStatus') {
+      return jsonResponse_({ ok: true, data: getSetupStatus_() });
+    }
+    if (action === 'getInitialData') {
+      return jsonResponse_({ ok: true, data: getInitialData() });
+    }
+    if (action === 'completePrimaryAccountSetup') {
+      return jsonResponse_({ ok: true, data: completePrimaryAccountSetup(args[0]) });
+    }
+    if (action === 'requestPasswordReset') {
+      return jsonResponse_({ ok: true, data: requestPasswordReset(args[0]) });
+    }
+    if (action === 'getResetPasswordContext') {
+      return jsonResponse_({ ok: true, data: getResetPasswordContext_(args[0]) });
+    }
+    if (action === 'completeUserPasswordReset') {
+      return jsonResponse_({ ok: true, data: completeUserPasswordReset(args[0]) });
+    }
+    if (action === 'validateUserSession') {
+      return jsonResponse_({ ok: true, data: validateUserSession(args[0] || sessionId) });
+    }
+    if (action === 'invalidateUserSession') {
+      return jsonResponse_({ ok: true, data: invalidateUserSession(args[0] || sessionId) });
+    }
+
+    // กลุ่มคำสั่งที่ต้องยืนยัน Session
+    var adminActions = {
+      saveUserRecord: true,
+      toggleUserStatusRecord: true,
+      saveClassroomRecord: true,
+      saveStudentRecord: true,
+      saveSystemSettings: true,
+      approvePasswordResetRequest: true,
+      rejectPasswordResetRequest: true,
+      resetPrimaryAccountSetup: true
+    };
+    var auth = authorizeApiSession_(sessionId, Boolean(adminActions[action]));
+    if (!auth.ok) {
+      return jsonResponse_({ ok: false, error: auth.error });
+    }
+
+    var dispatch = {
+      resetPrimaryAccountSetup: function () { return resetPrimaryAccountSetup(args[0] || sessionId); },
+      getReportingData: function () { return getReportingData(args[0]); },
+      triggerReportingSync: function () { return triggerReportingSync(); },
+      saveAttendanceRecords: function () { return saveAttendanceRecords(args[0]); },
+      saveEvidenceRecord: function () { return saveEvidenceRecord(args[0]); },
+      updateEvidenceReview: function () { return updateEvidenceReview(args[0]); },
+      saveUserRecord: function () { return saveUserRecord(args[0]); },
+      toggleUserStatusRecord: function () { return toggleUserStatusRecord(args[0]); },
+      saveClassroomRecord: function () { return saveClassroomRecord(args[0]); },
+      saveStudentRecord: function () { return saveStudentRecord(args[0]); },
+      saveSystemSettings: function () { return saveSystemSettings(args[0]); },
+      createUserSession: function () { return createUserSession(args[0]); },
+      approvePasswordResetRequest: function () { return approvePasswordResetRequest(args[0]); },
+      rejectPasswordResetRequest: function () { return rejectPasswordResetRequest(args[0]); }
+    };
+
+    if (!dispatch[action]) {
+      return jsonResponse_({ ok: false, error: 'UNKNOWN_ACTION:' + action });
+    }
+    return jsonResponse_({ ok: true, data: dispatch[action]() });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
 }
 
 function include(filename) {
@@ -1647,13 +1779,18 @@ function approvePasswordResetRequest(payload) {
     var expiresHours = 24;
     var expiresAt = new Date(Date.now() + expiresHours * 60 * 60 * 1000).toISOString();
     var baseUrl = '';
-    try {
-      baseUrl = ScriptApp.getService().getUrl() || '';
-    } catch (e) {
-      baseUrl = '';
-    }
-    if (!baseUrl && payload && payload.appBaseUrl) {
+    if (payload && payload.appBaseUrl) {
       baseUrl = String(payload.appBaseUrl).trim();
+    }
+    if (!baseUrl) {
+      baseUrl = PropertiesService.getScriptProperties().getProperty('FRONTEND_URL') || '';
+    }
+    if (!baseUrl) {
+      try {
+        baseUrl = ScriptApp.getService().getUrl() || '';
+      } catch (e) {
+        baseUrl = '';
+      }
     }
     var resetUrl = baseUrl + (baseUrl.indexOf('?') !== -1 ? '&' : '?') + 'resetToken=' + encodeURIComponent(rawToken);
 
